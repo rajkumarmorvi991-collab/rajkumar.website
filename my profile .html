@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport"content="width=device-width, initial-scale=1.0"/>
+<title>Personal Digital Profile</title>
+<style>
+body
+ {
+ font-family:'Poppins',sans-serif; margin:0; padding:0; background: linear-gradient(135deg, #4b2aff, #8e2de2); color:#fff; 
+}
+header 
+{background:#1a1133;padding: 20px;text-align: center;font-size: 32px;font-weight: 700;}
+ 
+nav{background: #241542;padding: 5px;text-align: center;}
+
+nav button{margin: 10px;padding:10px 20px;border:none;font-size: 16px;font-weight: 600;border-radius: 30px;}
+
+section{ display:none; padding: 40px; }
+
+.active{display:block;}
+
+.box{background:rgba(255,255,255,0.1);padding: 30px; border-radius: 15px; max-width: 700px; margin: auto;}
+        
+h2{color: #ffba08;font-size: 28px;}
+        
+ul li{padding: 8px 0;font-size: 18px;}
+
+.typing{ color: #ffba08;font-size: 20px;font-weight: 600;margin-top: 10px; }
+.social a { margin-right: 15px;font-size: 20px;}
+</style>
+</head>
+<body>
+
+<header>My Personal Profile</header>
+<nav>
+    <button onclick="showPage('Home')">Home</button>
+    <button onclick="showPage('about')">About Me</button>
+    <button onclick="showPage('skills')">Skills</button>
+    <button onclick="showPage('projects')">Projects</button>
+    <button onclick="showPage('contact')">Contact</button>
+</nav>
+
+<section id="Home" class="active"> <div class="box">
+<center>
+<h2>WELCOME TO MY PROFILE</h2>
+  <img src="C:\Users\admin\Pictures\raju.jpg" alt="raju.jpg" style="width:130px;height:130px;border-radius:50%;border:4px solid #ffde59;object-fit:cover;">
+<div class="typing" id="typing"></div>
+</center> </div> </section>
+<section id="about">
+<div class="box">
+ <h2>ABOUT ME</h2>
+<p>I Am Rajkumar Morvi from Barlai Jagir Kshipra, Indore. I am learning web development and creating projects. person. My hobbies include online Gaming📱, listening🎧 to music🎼 and Editing video🎞️ For example 🎥👇 </p>
+ 
+<!-- Added Video Here -->
+<center>  
+ <video width="35%" controls style="margin-top:20px;border-radius:15px;">
+ <source src="rajuu.mp4" type="video/mp4">
+</center>
+</video>
+</div>
+</section>
+
+<section id="skills">
+<div class="box">
+<h2>SKILLS</h2>
+<ul><li>HTML</li><li>C Program</li><li>Python</li><li>Editing</li></ul>
+</div>
+</section>
+
+<section id="projects">
+<div class="box">
+<h2>PROJECTS</h2>
+<ul><li>Personal Portfolio Website</li><li>Landing Page</li><li>Basic To-Do App</li></ul>
+</div>
+</section>
+
+<section id="contact">
+<div class="box">
+<h2>CONTACT</h2>
+<p>📧: Rajkumar@gmail.com</p>
+<p>📞: 0982678789</p>
+<p>🏡: Barlai Jagir Kshipra Indore, Madhya Pradesh</p>
+<div class="social">
+<h3>Social Links🔗</h3>
+<a href="#">⛓️‍💥Instagram</a><a href="#">⛓️‍💥Telegram</a><a href="#">⛓️‍💥Facebook</a>
+</div>
+</section>
+
+<script>
+function showPage(page) 
+{document.querySelectorAll('section').forEach(s => s.classList.remove('active'));document.getElementById(page).classList.add('active');}
+const text = ["Mr. Rajkumar Morvi"];let index = 0; let charIndex = 0;function typeEffect()
+ {const typingElement = document.getElementById("typing"); if (!typingElement) return;if (charIndex < text[index].length) 
+{typingElement.innerHTML = text[index].substring(0, charIndex + 1);charIndex++;setTimeout(typeEffect, 250);} 
+else {setTimeout(() => 
+{charIndex = 0;index = (index + 1) % text.length;ypeEffect();}, 1500);}}
+
+typeEffect( );
+</script>
+</body>
+</html>
